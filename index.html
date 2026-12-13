@@ -929,6 +929,11 @@ footer .wrap{padding-block:22px;font-size:13px;color:var(--muted);display:flex;j
   </div>
   <div class="two" data-st>
     <div class="card rv wide">
+      <p class="grad"><span class="ar">أدرس الآن · التخرج المتوقع صيف 2027</span><span class="en">Studying now · expected summer 2027</span></p>
+      <h3><span class="ar">بكالوريوس تصميم وبرمجة تطبيقات الموبايل (تجسير)</span><span class="en">Bachelor's in Mobile App Design and Programming (bridging)</span></h3>
+      <p class="sub"><span class="ar">الكلية الجامعية للعلوم التطبيقية (UCAS)، غزة</span><span class="en">University College of Applied Sciences (UCAS), Gaza</span></p>
+    </div>
+    <div class="card rv wide">
       <p class="grad"><span class="ar">خريج · 2022</span><span class="en">Graduate · 2022</span></p>
       <h3><span class="ar">دبلوم قواعد البيانات والبرمجة</span><span class="en">Associate Diploma in Databases and Programming</span></h3>
       <p class="sub"><span class="ar">الكلية الجامعية للعلوم التطبيقية (UCAS)، غزة · 2020 – 2022</span><span class="en">University College of Applied Sciences (UCAS), Gaza · 2020 – 2022</span></p>
@@ -1054,6 +1059,8 @@ footer .wrap{padding-block:22px;font-size:13px;color:var(--muted);display:flex;j
   /* reveals: nothing is hidden until it is about to enter the viewport */
   function count(el){
     var to=+el.dataset.count,from=+el.dataset.from,t0=null;
+    /* screen readers get the final value, not the numbers in between */
+    if(!el.hasAttribute('aria-hidden')){var sr=d.createElement('span');sr.className='sr';sr.textContent=String(to);el.setAttribute('aria-hidden','true');el.parentNode.insertBefore(sr,el.nextSibling)}
     function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=String(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)}
     requestAnimationFrame(f);
   }
